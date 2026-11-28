@@ -4786,14 +4786,14 @@ function underImg(ov){const n=S.opt.img===true?2:(+S.opt.img||0),grp=n>=5?'ann':
 const ROUNDT=new Set(['rtable','rugr','robot','trash','cyl','fan','ceilamp','pendant','basket','stool','plant','lamp','desklamp','petbed']);
 function blend2(a,b){const p=h=>{const n=parseInt(h.replace('#','').slice(0,6),16);return[n>>16&255,n>>8&255,n&255]};try{const x=p(a),y=p(b);return'rgb('+x.map((v,i)=>Math.round(v*.6+y[i]*.4)).join(',')+')'}catch(e){return b}}
 function draw2d(){
- x2.setTransform(dpr,0,0,dpr,0,0);x2.fillStyle='#e6ebf1';x2.fillRect(0,0,cw,ch);
+ x2.setTransform(dpr,0,0,dpr,0,0);x2.fillStyle=S.opt.bgc||'#e6ebf1';x2.fillRect(0,0,cw,ch);
  x2.save();x2.translate(V.tx,V.ty);x2.scale(V.s,V.s);
  const imN=S.opt.img===true?2:(+S.opt.img||0),im=imN>=5?imN-4:imN>=3?imN-2:imN;
  if(im===2){underImg(false)}
  else{
   const DD=S.opt.deco||{};ROOMS.forEach(r=>{const cu=(DD.f&&DD.f[r.id])||DD.fa;x2.fillStyle=cu?blend2(cu.c,r.c):r.c;r.r.forEach(q=>x2.fillRect(q[0],q[1],q[2]-q[0],q[3]-q[1]))});
   x2.fillStyle='#e8d9bf';DOORS.forEach(q=>x2.fillRect(q[0],q[1],q[2]-q[0],q[3]-q[1]));
-  x2.fillStyle='#46505f';WALLS.forEach(q=>x2.fillRect(q[0],q[1],q[2],q[3]));
+  x2.fillStyle=S.opt.wc2||'#46505f';WALLS.forEach(q=>x2.fillRect(q[0],q[1],q[2],q[3]));
   x2.fillStyle='#4aa3ff';WINR.forEach(q=>x2.fillRect(q[0],q[1],q[2],q[3]));
   if(im===1)underImg(true);
  }
@@ -4864,7 +4864,7 @@ function init3(){
  hemi=new THREE.HemisphereLight(0xffffff,0x8a8070,.32);scene.add(hemi);
  dl=new THREE.DirectionalLight(0xfff1dc,1.0);dl.position.set(CX+6,16,CZ+9);dl.target.position.set(CX,0,CZ);scene.add(dl.target);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);
  const sc_=dl.shadow.camera;sc_.left=-12;sc_.right=12;sc_.top=11;sc_.bottom=-11;sc_.near=1;sc_.far=45;dl.shadow.bias=-.0005;dl.shadow.normalBias=.02;dl.shadow.radius=3;scene.add(dl);
- const gnd=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({color:0x9aa3ad,roughness:1}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;gnd.position.set(CX,-.02,CZ);scene.add(gnd);
+ const gnd=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({color:0x9aa3ad,roughness:1}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;gnd.position.set(CX,-.02,CZ);scene.add(gnd);window.__gnd=gnd;
  wt=woodTex('#c29a6e');tt=tileTex('#dfe3e6');
  staticG=new THREE.Group();scene.add(staticG);furnG=new THREE.Group();scene.add(furnG);
  buildStatic();resize();rebuildFurn()}
@@ -4917,12 +4917,12 @@ function buildStatic(){
 function decoChanged(){save();need2d=true;if(built){buildStatic();dirty3=true}}
 function decoHtml(){const D=S.opt.deco||{},tg=S.decoT||S.room,all=tg==='__all',sp=all?(D.fa||{k:'wood',c:'#c29a6e'}):flSpec(tg),wc=all?(D.wa||'#eeebe5'):wallOf(tg);
  const sw=(attr,list,cur)=>'<div class="sws">'+list.map(p=>'<button class="sw'+(cur&&cur.toLowerCase()===p[1]?' on':'')+'" title="'+p[0]+'" data-'+attr+'="'+p[1]+'" style="background:'+p[1]+'"></button>').join('')+'</div>';
- return'<h3>🎨 벽·바닥 꾸미기</h3><div class="lbl">적용할 곳</div><select id="dtg"><option value="__all"'+(all?' selected':'')+'>🏠 집 전체</option>'+ROOMS.map(r=>'<option'+(r.id===tg&&!all?' selected':'')+'>'+r.id+'</option>').join('')+'</select>'
+ return colSec()+'<h3>🎨 벽·바닥 꾸미기</h3><div class="lbl">적용할 곳</div><select id="dtg"><option value="__all"'+(all?' selected':'')+'>🏠 집 전체</option>'+ROOMS.map(r=>'<option'+(r.id===tg&&!all?' selected':'')+'>'+r.id+'</option>').join('')+'</select>'
  +'<div class="lbl" style="margin-top:8px">벽 색 (페인트·벽지)</div>'+sw('dw',WALLP,wc)+'<div style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="color" id="dwc" value="'+wc+'"><span class="mut">직접 고르기</span></div>'
  +'<div class="lbl" style="margin-top:8px">바닥재</div><div class="chips">'+Object.keys(FLK).map(k=>'<button class="chip'+(sp.k===k?' on':'')+'" data-fk="'+k+'">'+FLK[k]+'</button>').join('')+'</div>'
  +'<div class="lbl">바닥 색</div>'+sw('df',FLP[sp.k]||FLP.plain,sp.c)+'<div style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="color" id="dfc" value="'+sp.c+'"><span class="mut">직접 고르기</span></div>'
  +'<div class="g2" style="margin-top:8px"><button id="drst">이 곳 원래대로</button><button id="drsa">전체 원래대로</button></div><p class="mut">3D·1인칭에서 바로 보여요. 「집 전체」로 고르면 모든 공간이 한 번에 같은 색으로 바뀌어요.</p>'}
-function bindDeco(){const D=S.opt.deco=S.opt.deco||{};D.f=D.f||{};D.w=D.w||{};const tg=()=>S.decoT||S.room,all=()=>tg()==='__all';
+function bindDeco(){bindColSec();const D=S.opt.deco=S.opt.deco||{};D.f=D.f||{};D.w=D.w||{};const tg=()=>S.decoT||S.room,all=()=>tg()==='__all';
  const setW=c=>{if(all()){D.wa=c;D.w={}}else D.w[tg()]=c;decoChanged();renderRoom()};
  const curF=()=>all()?(D.fa||{k:'wood',c:'#c29a6e'}):flSpec(tg());
  const setF=sp=>{if(all()){D.fa=sp;D.f={}}else D.f[tg()]=sp;decoChanged();renderRoom()};
@@ -6064,5 +6064,25 @@ if(!S.opt.pjoy2){S.opt.pjoy2=1;S.opt.pjoy=true;try{save()}catch(e){}}
  b.onclick=()=>{const f=selF();if(!f)return;if(f.auto==='door'){toast('문은 크기 조절 대신 상세 설정(⚙)에서 바꿔요',1600);return}setRszMode(!S.rszMode);toast(S.rszMode?'📐 크기 조절 모드 — 모서리·변을 끌거나 두 번 탭하면 벽까지 늘어나요':'✋ 이동 모드 — 끌거나 조이스틱으로 옮겨요',2000)};
  const _ss=setSel;setSel=function(id){if(id!==S.sel&&S.rszMode)setRszMode(false);return _ss.apply(this,arguments)};
 })();
+
+/* ================= v35: 벽 색(평면·3D)과 도면 바깥 배경색 ================= */
+function WC2P_(){return[['진회색 (기본)','#46505f'],['검정','#1f2329'],['짙은 남색','#1e3a5f'],['짙은 초록','#29473a'],['회색','#7b8594'],['밝은 회색','#b8bfc8'],['갈색','#6b4f3a'],['베이지','#cdbfa8']]}
+function W3P_(){return[['기본','#eeebe5'],['화이트','#f7f7f4'],['아이보리','#f3eddc'],['웜그레이','#d9d4cc'],['라이트그레이','#cfd3d8'],['세이지','#c9d3c0'],['스카이','#cddbe6'],['차콜','#5a5f66']]}
+function BGP_(){return[['기본 하늘회색','#e6ebf1'],['흰색','#ffffff'],['밝은 베이지','#f3efe6'],['연회색','#d7dbe0'],['연한 민트','#e3f1ec'],['연한 하늘','#dbeafe'],['진회색','#4b5563'],['검정','#111827']]}
+function colSec(){const sw=(L,cur,attr)=>'<div class="sws">'+L.map(p=>'<button class="sw'+(cur&&cur.toLowerCase()===p[1]?' on':'')+'" title="'+p[0]+'" data-'+attr+'="'+p[1]+'" style="background:'+p[1]+'"></button>').join('')+'</div>';
+ const w2=S.opt.wc2||'#46505f',w3=(S.opt.deco&&S.opt.deco.wa)||'#eeebe5',bg=S.opt.bgc||'#e6ebf1';
+ const pick=(id,v)=>'<div style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="color" id="'+id+'" value="'+v+'"><span class="mut">직접 고르기</span></div>';
+ return'<h3>🧱 벽·바깥 색</h3><div class="lbl">평면도 벽 색</div>'+sw(WC2P_(),w2,'cw2')+pick('cw2c',w2)
+  +'<div class="lbl" style="margin-top:8px">3D 벽 색 (집 전체 · 방마다 따로 칠하려면 아래 「벽·바닥 꾸미기」)</div>'+sw(W3P_(),w3,'cw3')+pick('cw3c',w3)
+  +'<div class="lbl" style="margin-top:8px">도면 바깥 배경색 (평면·3D)</div>'+sw(BGP_(),bg,'cbg')+pick('cbgc',bg)
+  +'<div class="g2" style="margin-top:6px"><button id="crst">↺ 벽·바깥 색 기본으로</button></div>'}
+function applyBg(){const bg=S.opt.bgc;try{stage.style.background=bg||'#e6ebf1'}catch(e){}try{if(typeof scene!=='undefined'&&scene)scene.background=new THREE.Color(bg||'#c9d3de');if(window.__gnd)window.__gnd.material.color.set(bg||'#9aa3ad')}catch(e){}need2d=true}
+function bindColSec(){const D=S.opt.deco=S.opt.deco||{};
+ const set2=c=>{S.opt.wc2=c;need2d=true;save();renderRoom()},set3=c=>{D.wa=c;D.w={};decoChanged();renderRoom()},setB=c=>{S.opt.bgc=c;applyBg();save();renderRoom()};
+ document.querySelectorAll('[data-cw2]').forEach(b=>b.onclick=()=>set2(b.dataset.cw2));document.querySelectorAll('[data-cw3]').forEach(b=>b.onclick=()=>set3(b.dataset.cw3));document.querySelectorAll('[data-cbg]').forEach(b=>b.onclick=()=>setB(b.dataset.cbg));
+ const c2=$('cw2c'),c3=$('cw3c'),cb=$('cbgc');if(c2){c2.oninput=()=>{S.opt.wc2=c2.value;need2d=true};c2.onchange=()=>set2(c2.value)}if(c3)c3.onchange=()=>set3(c3.value);if(cb){cb.oninput=()=>{S.opt.bgc=cb.value;applyBg()};cb.onchange=()=>setB(cb.value)}
+ const r=$('crst');if(r)r.onclick=()=>{delete S.opt.wc2;delete S.opt.bgc;delete D.wa;applyBg();decoChanged();save();renderRoom();toast('벽·바깥 색을 기본으로 돌렸어요',1400)}}
+setTimeout(applyBg,50);setInterval(()=>{try{if(typeof scene!=='undefined'&&scene){const want=S.opt.bgc||'#c9d3de';if(!scene.background||('#'+scene.background.getHexString())!==want.toLowerCase())applyBg()}}catch(e){}},700);
+try{renderRoom()}catch(e){}
 </script>
 </body></html>
