@@ -4768,7 +4768,7 @@ function dimList(){const L=[];
  if(PMODE!=='img'&&PMODE!=='ann'){chain(PMIR?bot.slice().reverse():bot,PMIR?MIRX-554-mm2(sum(bot)):554,PVF?MIRY-1385:1385,PVF?-30:30);
  chain(PMIR?top.slice().reverse():top,PMIR?MIRX-1024-mm2(sum(top)):1024,PVF?MIRY-310:310,PVF?-30:30)}
  return L}
-function drawDimLines(){const col={g:'#15803d',b:'#1d4ed8',r:'#c2410c'};const fs=S.opt.dimFont||11;x2.font='bold '+fs+'px system-ui,sans-serif';x2.textAlign='center';x2.textBaseline='middle';
+function drawDimLines(){const col={g:'#15803d',b:'#1d4ed8',r:'#c2410c',e:'#7c3aed'};const fs=S.opt.dimFont||11;x2.font='bold '+fs+'px system-ui,sans-serif';x2.textAlign='center';x2.textBaseline='middle';
  dimList().forEach(d=>{if(!S.opt['p'+d.c])return;const A=w2s(d.a[0],d.a[1]),B=w2s(d.b[0],d.b[1]);const dx=B[0]-A[0],dy=B[1]-A[1],len=Math.hypot(dx,dy);if(len<Math.max(28,d.t.length*fs*.62))return;
   const ux=dx/len,uy=dy/len,nx=-uy,ny=ux;x2.strokeStyle=col[d.c];x2.fillStyle=col[d.c];x2.lineWidth=1.3;
   x2.beginPath();x2.moveTo(A[0],A[1]);x2.lineTo(B[0],B[1]);x2.moveTo(A[0]+nx*6,A[1]+ny*6);x2.lineTo(A[0]-nx*6,A[1]-ny*6);x2.moveTo(B[0]+nx*6,B[1]+ny*6);x2.lineTo(B[0]-nx*6,B[1]-ny*6);x2.stroke();
@@ -4935,7 +4935,7 @@ function bindDeco(){bindColSec();const D=S.opt.deco=S.opt.deco||{};D.f=D.f||{};D
 function applyDimSize(){if(!dimG)return;const k=(S.opt.dimFont||11)/11;dimG.children.forEach(o=>{if(o.isSprite)o.scale.set(.95*k,.3*k,1)})}
 function buildDims3D(){
  if(dimG){scene.remove(dimG);dimG.traverse(n=>{if(n.geometry)n.geometry.dispose();if(n.material){if(n.material.map)n.material.map.dispose();n.material.dispose()}})}
- dimG=new THREE.Group();const colv={g:'#15803d',b:'#1d4ed8',r:'#c2410c'};
+ dimG=new THREE.Group();const colv={g:'#15803d',b:'#1d4ed8',r:'#c2410c',e:'#7c3aed'};
  dimList().forEach(d=>{const a=new THREE.Vector3(d.a[0]*SC,.04,d.a[1]*SC),b=new THREE.Vector3(d.b[0]*SC,.04,d.b[1]*SC);const dir=b.clone().sub(a);const len=dir.length();if(len<.3)return;dir.normalize();const nr=new THREE.Vector3(-dir.z,0,dir.x).multiplyScalar(.13);
   const ln=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([a,b,a.clone().add(nr),a.clone().sub(nr),b.clone().add(nr),b.clone().sub(nr)]),new THREE.LineBasicMaterial({color:colv[d.c],depthTest:false,transparent:true}));ln.renderOrder=9;ln.userData.cls=d.c;dimG.add(ln);
   const cv=document.createElement('canvas');cv.width=200;cv.height=64;const g=cv.getContext('2d');g.font='bold 40px sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=9;g.strokeStyle='#fff';g.strokeText(d.t,100,32);g.fillStyle=colv[d.c];g.fillText(d.t,100,32);
@@ -5850,7 +5850,7 @@ function planJSONText(){return JSON.stringify({furn:S.furn,nid:S.nid,opt:{unit:S
 function planJSONBlob(){return new Blob([planJSONText()],{type:'application/json'})}
 function shotBlob(cb){if(S.mode==='2d'){draw2d();c2.toBlob(cb,'image/png')}else{R.render(scene,cam);c3.toBlob(cb,'image/png')}}
 function renderSet(){if(S.opt.live===undefined)S.opt.live=true;
- $('t_set').innerHTML='<h3>치수선 표시</h3><div class="lbl">치수 단위 (선택)</div><select id="unitsel"><option value="cm">센티미터 (cm)</option><option value="mm">밀리미터 (mm)</option></select><div class="lbl">치수 숫자 크기 <b id="dimfv">'+(S.opt.dimFont||11)+'</b></div><input type="range" id="dimfs" min="8" max="32" value="'+(S.opt.dimFont||11)+'" style="width:100%"><div class="lbl">가구·방 글자 크기 <b id="lblfv">'+(S.opt.lblFont||11)+'</b></div><input type="range" id="lblfs" min="8" max="32" value="'+(S.opt.lblFont||11)+'" style="width:100%">'+togRow('pdim','치수선 전체 켜기/끄기','양 끝에 화살표·눈금이 있는 치수선 (평면·3D·1인칭). 오른쪽 📏 버튼으로도 켜고 끌 수 있어요')+togRow('pg','　└ 방 가로·세로 (초록)','')+togRow('pb','　└ 창문 폭 (파랑)','')+togRow('pr','　└ 건물 바깥 전체 치수 (주황, DWG 기준)','')
+ $('t_set').innerHTML='<h3>치수선 표시</h3><div class="lbl">치수 단위 (선택)</div><select id="unitsel"><option value="cm">센티미터 (cm)</option><option value="mm">밀리미터 (mm)</option></select><div class="lbl">치수 숫자 크기 <b id="dimfv">'+(S.opt.dimFont||11)+'</b></div><input type="range" id="dimfs" min="8" max="32" value="'+(S.opt.dimFont||11)+'" style="width:100%"><div class="lbl">가구·방 글자 크기 <b id="lblfv">'+(S.opt.lblFont||11)+'</b></div><input type="range" id="lblfs" min="8" max="32" value="'+(S.opt.lblFont||11)+'" style="width:100%">'+togRow('pdim','치수선 전체 켜기/끄기','양 끝에 화살표·눈금이 있는 치수선 (평면·3D·1인칭). 오른쪽 📏 버튼으로도 켜고 끌 수 있어요')+togRow('pg','　└ 방 가로·세로 (초록)','')+togRow('pb','　└ 창문 폭 (파랑)','')+togRow('pr','　└ 건물 바깥 전체 치수 (주황, DWG 기준)','')+togRow('pe','　└ 빈 공간 치수 (보라)','가구와 벽, 가구와 가구 사이 비어 있는 거리를 자동으로 계산해 보여줘요')
  +'<h3>가구</h3>'+togRow('dragAny','고르지 않고 바로 끌기 (예전 방식)','끄면(추천) 탭해서 고른 가구만 끌려서, 화면 이동할 때 가구가 딸려오지 않아요')+togRow('fname','가구 이름 표시','')+togRow('rsnap','벽·가구에 자동 맞춤 (크기·위치)','크기를 바꾸거나 옮기다가 10cm 안으로 가까워지면 딱 붙어요 (평면·3D)')+togRow('joyInv','조이스틱 화면 방향 반대로','기본: 올리면 화면이 위쪽(앞)으로 가요. 켜면 도면을 손으로 미는 방향으로 움직여요')+togRow('pjoy','이동 조이스틱','왼쪽 아래 조이스틱: 가구를 고르면 가구, 아니면 화면이 움직여요 (PC는 방향키·WASD도)')+togRow('fdim','가구 치수 표시','')+togRow('wdist','벽까지 거리 표시','선택한 가구에서 4방향 벽까지 거리(cm)')+'<div class="lbl">가구 위치 잠금</div><div class="g2"><button id="lkall">🔒 전체 잠그기</button><button id="lkno">🔓 전체 풀기</button></div><p class="mut">가구마다 따로 잠그려면 「선택」 탭의 잠금 버튼이나 가구 목록의 🔒를 누르세요. 가구를 선택했을 때 왼쪽 위 🔓 버튼으로도 됩니다.</p>'+togRow('wall','벽 통과 방지','가구가 벽을 넘어가지 않게 막기')+togRow('snap','5cm 단위 자석(스냅) 이동','')
  +'<h3>화면</h3>'+togRow('names','공간 이름 표시','')+'<div class="lbl">원본 도면 그림 (맞는지 확인용)</div><select id="imgsel"><option value="0">끔</option><option value="5">손글씨 치수 도면 겹쳐 보기</option><option value="6">손글씨 치수 도면 그림만 보기</option><option value="3">스크린샷 도면 겹쳐 보기</option><option value="4">스크린샷 도면 그림만 보기</option><option value="1">DWG 도면 겹쳐 보기</option><option value="2">DWG 도면 그림만 보기</option></select>'+togRow('ceil','1인칭에서 천장 표시','')
  +'<h3>저장</h3><p class="mut">배치와 도면은 이 기기에 자동 저장됩니다. 백업하거나 다른 폰으로 옮기려면 파일로 저장하세요.</p><div class="g2"><button id="sv">배치 파일 저장</button><button id="ld">배치 불러오기</button></div><h3>🟢 실시간 함께 편집</h3><p class="mut">켜 두면 같은 방 이름으로 연 사람끼리 누가 고쳐도 모든 화면에 바로 반영돼요. 끄면 이 폰에서만 고쳐져요.</p>'+togRow('live','실시간 함께 편집','')+'<div class="lbl">방 이름 (같은 이름끼리 함께 편집)</div><div class="g2"><input id="lroom" value="'+(S.opt.room||'home').replace(/"/g,'')+'"><button id="lrok">방 바꾸기</button></div><p class="mut" id="lstat"></p><h3>🔗 함께 만들기 (카톡 링크)</h3><p class="mut">「카톡 링크로 보내기」를 누르면 지금 배치가 링크 하나에 담겨요. 받은 분이 링크를 열어 고치고 같은 방법으로 다시 보내면 돼요. 메모도 함께 갑니다.</p><button id="shl" class="pri" style="width:100%">💬 카톡 링크로 보내기</button><div class="g2" style="margin-top:6px"><button id="opl">🔗 받은 링크 열기</button><button id="bak">↶ 받기 전 배치로</button></div><button id="defl" style="width:100%;margin-top:6px">🏠 기본 배치(형님 배치) 불러오기</button><p class="mut">링크에는 가구·벽지·바닥이 담겨요. 「도면」 탭에서 벽 위치를 직접 고쳤다면 아래 📤 배치 공유하기(파일)로 보내주세요.</p><div class="g2" style="margin-top:6px"><button id="shj">📤 배치 공유하기</button><button id="shi">📤 화면 이미지 공유</button></div><p class="mut">공유하기를 누르면 카카오톡·문자 등으로 바로 보낼 수 있어요. 받은 사람은 「배치 불러오기」로 같은 배치를 열어요. 바로 공유가 안 되는 기기에서는 파일로 저장됩니다.</p><div style="margin-top:6px"><button id="clr" class="danger" style="width:100%">가구 전체 삭제</button></div>'
@@ -6084,5 +6084,33 @@ function bindColSec(){const D=S.opt.deco=S.opt.deco||{};
  const r=$('crst');if(r)r.onclick=()=>{delete S.opt.wc2;delete S.opt.bgc;delete D.wa;applyBg();decoChanged();save();renderRoom();toast('벽·바깥 색을 기본으로 돌렸어요',1400)}}
 setTimeout(applyBg,50);setInterval(()=>{try{if(typeof scene!=='undefined'&&scene){const want=S.opt.bgc||'#c9d3de';if(!scene.background||('#'+scene.background.getHexString())!==want.toLowerCase())applyBg()}}catch(e){}},700);
 try{renderRoom()}catch(e){}
+
+/* ================= v36: 모든 공간 조각·문 폭 치수 + 빈 공간(가구↔벽·가구) 치수 ================= */
+if(S.opt.pe===undefined)S.opt.pe=true;
+function dimFloorF(f){if(!f||f.el==='top'||(+f.el||0)>30||f.auto==='door'||isDoor(f))return false;const t=(TT[f.type]&&TT[f.type].base)||f.type||'';if(/^rug|ceil|pendant|curtain|wallshelf|tvwall|frame|clock/.test(t))return false;return true}
+function fBox(f){const c=Math.cos(f.rot*Math.PI/180),s=Math.sin(f.rot*Math.PI/180),e=effDims(f),w=e[0]*PXCM,d=e[1]*PXCM;const ex=(Math.abs(c)*w+Math.abs(s)*d)/2,ey=(Math.abs(s)*w+Math.abs(c)*d)/2;return[f.x-ex,f.y-ey,f.x+ex,f.y+ey]}
+let __eSig='',__eL=[];
+function emptyDims(){const F=S.furn.filter(dimFloorF);const sig=F.map(f=>[f.id,Math.round(f.x),Math.round(f.y),f.w,f.d,f.rot,f.rx||0,f.rz||0].join(',')).join('|')+'#'+(S.opt.unit||'');if(sig===__eSig)return __eL;
+ const B=F.map(f=>({id:f.id,b:fBox(f)})),L=[],seen=new Set(),min=150/(SC*1000),lim=1200;
+ const hitF=(x,y,id)=>B.some(o=>o.id!==id&&x>o.b[0]&&x<o.b[2]&&y>o.b[1]&&y<o.b[3]);
+ B.forEach(o=>{const b=o.b,cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;
+  [[1,0,b[2],cy],[-1,0,b[0],cy],[0,1,cx,b[3]],[0,-1,cx,b[1]]].forEach(r=>{const x0=r[2],y0=r[3];let t=1,hit=false;
+   while(t<lim){const x=x0+r[0]*t,y=y0+r[1]*t;if(!isFloor(x,y)||hitF(x,y,o.id)){hit=true;break}t+=2}
+   if(!hit)return;t-=2;while(t>0&&(()=>{const x=x0+r[0]*(t+1),y=y0+r[1]*(t+1);return isFloor(x,y)&&!hitF(x,y,o.id)})())t+=.5;
+   if(t<min)return;const a=[x0,y0],e=[x0+r[0]*t,y0+r[1]*t];const k=[Math.round(Math.min(a[0],e[0])/8),Math.round(Math.min(a[1],e[1])/8),Math.round(Math.max(a[0],e[0])/8),Math.round(Math.max(a[1],e[1])/8)].join(',');if(seen.has(k))return;seen.add(k);
+   L.push({a,b:e,t:mmTxt(t),c:'e'})})});
+ __eSig=sig;__eL=L;return L}
+dimList=function(){const L=[],seen=[];
+ const add=(a,b,t,c)=>{const hz=Math.abs(a[1]-b[1])<1,len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(seen.some(o=>o.hz===hz&&Math.abs(o.len-len)<3&&(hz?Math.abs(o.a[1]-a[1])<30&&Math.abs(o.a[0]-a[0])<6:Math.abs(o.a[0]-a[0])<30&&Math.abs(o.a[1]-a[1])<6)))return;seen.push({hz,len,a});L.push({a,b,t,c})};
+ ROOMS.forEach(r=>{const ar=q=>(q[2]-q[0])*(q[3]-q[1]),mx=Math.max(...r.r.map(ar));
+  r.r.slice().sort((p,q)=>ar(q)-ar(p)).forEach(q=>{const w=q[2]-q[0],h=q[3]-q[1],big=ar(q)>=mx*.3,o=big?16:Math.min(10,h/2,w/2);
+   if(w>=(big?40:18))add([q[0],q[1]+(big?16:Math.min(10,h/2))],[q[2],q[1]+(big?16:Math.min(10,h/2))],mmTxt(w),'g');
+   if(h>=(big?40:18))add([q[0]+(big?16:Math.min(10,w/2)),q[1]],[q[0]+(big?16:Math.min(10,w/2)),q[3]],mmTxt(h),'g')})});
+ DOORS.forEach(q=>{const w=q[2]-q[0],h=q[3]-q[1];if(Math.max(w,h)<18)return;if(w>=h)add([q[0],(q[1]+q[3])/2],[q[2],(q[1]+q[3])/2],mmTxt(w),'g');else add([(q[0]+q[2])/2,q[1]],[(q[0]+q[2])/2,q[3]],mmTxt(h),'g')});
+ WINS.forEach(q=>{const w=q[2]-q[0],h=q[3]-q[1],my=(q[1]+q[3])/2,mx=(q[0]+q[2])/2;if(w>=h)L.push({a:[q[0],my],b:[q[2],my],t:mmTxt(w),c:'b'});else L.push({a:[mx,q[1]],b:[mx,q[3]],t:mmTxt(h),c:'b'})});
+ try{if(S.opt.pe!==false)emptyDims().forEach(d=>L.push(d))}catch(e){}
+ return L};
+setInterval(()=>{try{if(typeof built!=='undefined'&&built&&S.mode!=='2d'&&S.opt.pe!==false){const o=__eSig;emptyDims();if(__eSig!==o)buildDims3D()}}catch(e){}},900);
+try{need2d=true;if(typeof built!=='undefined'&&built)buildDims3D()}catch(e){}
 </script>
 </body></html>
