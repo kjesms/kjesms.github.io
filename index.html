@@ -6086,7 +6086,7 @@ setTimeout(applyBg,50);setInterval(()=>{try{if(typeof scene!=='undefined'&&scene
 try{renderRoom()}catch(e){}
 
 /* ================= v36: 모든 공간 조각·문 폭 치수 + 빈 공간(가구↔벽·가구) 치수 ================= */
-if(S.opt.pe===undefined)S.opt.pe=true;if(S.opt.pf===undefined)S.opt.pf=true;
+if(S.opt.pe===undefined)S.opt.pe=true;if(S.opt.pf===undefined)S.opt.pf=true;try{renderSet()}catch(e){}/*v37b*/
 function dimFloorF(f){if(!f||f.el==='top'||(+f.el||0)>30||f.auto==='door'||isDoor(f))return false;const t=(TT[f.type]&&TT[f.type].base)||f.type||'';if(/^rug|ceil|pendant|curtain|wallshelf|tvwall|frame|clock/.test(t))return false;return true}
 function fBox(f){const c=Math.cos(f.rot*Math.PI/180),s=Math.sin(f.rot*Math.PI/180),e=effDims(f),w=e[0]*PXCM,d=e[1]*PXCM;const ex=(Math.abs(c)*w+Math.abs(s)*d)/2,ey=(Math.abs(s)*w+Math.abs(c)*d)/2;return[f.x-ex,f.y-ey,f.x+ex,f.y+ey]}
 let __eSig='',__eL=[];
